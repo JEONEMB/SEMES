@@ -28,33 +28,6 @@ Y축 이동과 Θ축 회전은 2D 영상에서 모두 가로 방향 변화로 �
 
 검증 웹에서 시작 위치를 지정한 뒤 **안정화 대기 → 촬영 → Y·Θ 오차 추정 → 보정 이동**을 반복합니다. 각 측정의 오차와 이동 경로를 그래프로 확인할 수 있고, 스테이지 보고 좌표와 추정값은 측정 기록에서 비교할 수 있습니다.
 
-![검증 웹에서 보정 이동 5회 후 센터 OK로 판정된 화면](docs/media/alignment-verification.jpg)
+![시작 위치에서 보정 이동 5회 후 센터 OK에 도달하는 검증 웹 시연](docs/media/alignment-verification.gif)
 
-위 시연에서 **보정 이동 5회 후 `센터 OK`** 가 표시됐습니다. 화면에 기록된 최종 영상 추정 오차는 **Y −0.013 mm, Θ +0.006°** 였고, 스테이지 보고 좌표 기준 오차는 **Y −0.011 mm, Θ −0.003°** 였습니다. [보정 시연 보기 (GIF, 4배속)](docs/media/alignment-verification.gif)
-
-## 실행 방법
-
-### 검증 웹 모의 실행 (Raspberry Pi / Linux)
-
-저장소 루트에서 실행합니다. 모의 카메라, 스테이지, 알고리즘으로 웹 화면과 보정 흐름을 확인할 수 있습니다.
-
-```bash
-python3 -m venv --system-site-packages demo_web/.venv
-demo_web/.venv/bin/python -m pip install -r demo_web/requirements.txt
-demo_web/.venv/bin/python -m verify_web serve --mode mock --camera off --algo mock
-```
-
-브라우저에서 `http://127.0.0.1:8090`을 엽니다. 실물 구동과 C++ 알고리즘 빌드는 [검증 웹 실행 가이드](verify_web/README.md)를 참고하세요.
-
-### C++ 비전 프로젝트 빌드 (Windows x64)
-
-VS Code, CMake, Visual Studio Build Tools 2026(MSVC v141), OpenCV 3.4.15(`C:\opencv`, vc15)가 설치된 환경에서 프로젝트 루트의 PowerShell로 실행합니다.
-
-```powershell
-cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -T v141 -DCMAKE_GENERATOR_INSTANCE="C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools" -DOpenCV_DIR="C:/opencv/build"
-cmake --build build --config Release
-.\build\Release\main.exe
-```
-
-설치 절차와 빌드 문제 해결은 [Windows 개발환경 설정](docs/windows-setup.md)을 참고하세요.
-
+4배속으로 편집한 시연에서 **보정 이동 5회 후** `센터 OK`가 표시됐습니다. 최종 영상 추정 오차는 **Y −0.013 mm, Θ +0.006°**였고, 스테이지 보고 좌표 기준 오차는 **Y −0.011 mm, Θ −0.003°**였습니다.
